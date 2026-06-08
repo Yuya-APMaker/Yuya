@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #050505;
+  color: #f7f0df;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@layer components {
+  .lux-card {
+    @apply rounded-lg border border-white/10 bg-panel/90 shadow-glow;
+  }
+
+  .lux-input {
+    @apply w-full rounded-md border border-white/10 bg-black/60 px-3 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-champagne/70 focus:ring-2 focus:ring-champagne/20;
+  }
+
+  .lux-label {
+    @apply mb-2 block text-sm font-medium text-white/80;
+  }
+
+  .gold-button {
+    @apply inline-flex items-center justify-center rounded-md bg-gradient-to-r from-champagne via-gold to-champagne px-5 py-3 text-sm font-bold text-black shadow-lg shadow-gold/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
