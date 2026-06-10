@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { DiagnosisRow } from "@/lib/supabase";
 
+export const dynamic = "force-dynamic";
+
 const yen = (value: number) => new Intl.NumberFormat("ja-JP").format(value);
 
 export default async function AdminPage() {
