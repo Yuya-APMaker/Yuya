@@ -9,9 +9,9 @@ export function buildFallbackComment(input: DiagnosisInput, result: Omit<Diagnos
   const anxiety = input.futureAnxiety ? `「${input.futureAnxiety}」という不安` : "将来資金への不安";
 
   return [
-    `今回の診断では、${mainConcern}を先に整えると安心度が上がりやすい結果です。`,
-    `${anxiety}は、借入額・固定費・貯蓄ペースを一緒に見直すことで現実的な対策に落とし込めます。`,
-    "今の段階で大きく不安になる必要はありませんが、購入前にFPと返済計画、保険、教育費、老後資金を一度並べて確認しておくと判断しやすくなります。"
+    `今回の診断では、${mainConcern}を後回しにすると購入後の返済負担や貯蓄不足につながる可能性があります。`,
+    `${anxiety}は、借入額・固定費・貯蓄ペースを同時に見直さないと、住宅ローン開始後に家計の選択肢が狭くなりやすい項目です。`,
+    "大きな契約の前に、FPと返済計画、保険、教育費、老後資金を一度並べて確認しておくことをおすすめします。"
   ].join("");
 }
 

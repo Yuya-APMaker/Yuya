@@ -13,9 +13,18 @@ export function ResultView({ diagnosis }: { diagnosis: DiagnosisRecord }) {
       <div className="mx-auto max-w-4xl">
         <div className="mb-6">
           <p className="text-sm font-semibold text-champagne">家づくりお金診断</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-normal text-white">診断結果</h1>
-          <p className="mt-3 text-sm leading-6 text-white/65">住宅購入前の家計バランスを、リスクと改善余地から整理しました。</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-normal text-white">購入前に必ず確認したい診断結果</h1>
+          <p className="mt-3 text-sm leading-6 text-white/65">住宅ローンは一度組むと長く続きます。小さな見落としが、購入後の家計負担に変わる前に確認しましょう。</p>
         </div>
+
+        <section className="mb-5 rounded-lg border border-red-400/30 bg-red-950/25 p-5 shadow-glow">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-200">Important</p>
+          <h2 className="mt-2 text-2xl font-black text-white">このまま購入判断を進める前に、家計とローン条件の確認が必要です</h2>
+          <p className="mt-3 text-sm leading-7 text-red-50/80">
+            診断スコアが高く見える場合でも、金利上昇、固定費の増加、教育費、老後資金が重なると返済余力は一気に変わります。
+            住宅ローン破綻の多くは、契約前の見落としを放置したまま進めてしまうことが原因です。
+          </p>
+        </section>
 
         <section className="lux-card mb-5 p-5">
           <div className="flex items-end justify-between gap-4">
@@ -73,9 +82,20 @@ export function ResultView({ diagnosis }: { diagnosis: DiagnosisRecord }) {
           <p className="mt-4 text-sm leading-7 text-white/75">{diagnosis.diagnosisComment}</p>
         </section>
 
+        <section className="lux-card mt-5 border-champagne/40 p-5">
+          <h2 className="text-lg font-bold text-champagne">無料相談で確認すべき理由</h2>
+          <p className="mt-3 text-sm leading-7 text-white/75">
+            住宅購入後に返済額・保険・通信費・教育費をまとめて見直すのは簡単ではありません。
+            契約前の今なら、借入額、月々の返済、固定費、将来資金を調整できる余地があります。
+          </p>
+          <div className="mt-4 rounded-md border border-champagne/30 bg-champagne/10 p-4 text-sm leading-6 text-champagne">
+            無料相談枠には限りがあります。購入判断を進める前に、早めの家計チェックをおすすめします。
+          </div>
+        </section>
+
         <div className="sticky bottom-0 -mx-4 mt-6 border-t border-white/10 bg-ink/90 p-4 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
           <a className="gold-button w-full" href={bookingUrl} target="_blank" rel="noreferrer">
-            無料でFPに相談する
+            今すぐ無料でFPに相談する
           </a>
         </div>
       </div>

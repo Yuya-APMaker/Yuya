@@ -28,7 +28,7 @@ export async function generateDiagnosisComment(
         model: "gpt-4.1-mini",
         max_output_tokens: 360,
         instructions:
-          "あなたは住宅購入前の家計診断を行うFPです。不安を煽らず、前向きで具体的に、FP無料相談の必要性が自然に伝わる日本語コメントを200字以内で作成してください。",
+          "あなたは住宅購入前の家計診断を行うFPです。過度に断定したり虚偽の希少性を使わず、放置した場合の返済負担・貯蓄不足・教育費や老後資金への影響を明確に伝えてください。最後に、購入前の無料FP相談で早めに確認する必要性が自然に伝わる日本語コメントを220字以内で作成してください。",
         input: JSON.stringify({ input, result })
       })
     });
