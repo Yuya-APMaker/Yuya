@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ResultView } from "@/components/ResultView";
 import { trackEvent } from "@/lib/analytics";
 import type { DiagnosisView } from "@/lib/types";
@@ -55,32 +56,33 @@ export default function ResultPage() {
   const [diagnosis, setDiagnosis] = useState<DiagnosisView | null | undefined>(undefined);
 
   useEffect(() => {
+    let nextDiagnosis: DiagnosisView | null = null;
+
     try {
       const raw = sessionStorage.getItem("latestDiagnosis");
-      if (!raw) {
-        setDiagnosis(null);
-        return;
-      }
-
-      const parsed: unknown = JSON.parse(raw);
-      if (!isDiagnosisView(parsed)) {
-        sessionStorage.removeItem("latestDiagnosis");
-        setDiagnosis(null);
-        return;
-      }
-
-      setDiagnosis(parsed);
-      const trackingKey = `resultViewTracked:${parsed.id ?? "local"}`;
-      if (!sessionStorage.getItem(trackingKey)) {
-        sessionStorage.setItem(trackingKey, "1");
-        trackEvent("result_view", {
-          diagnosisRef: parsed.id,
-          metadata: { version: "budget-v1" }
-        });
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (isDiagnosisView(parsed)) {
+          nextDiagnosis = parsed;
+          const trackingKey = `resultViewTracked:${parsed.id ?? "local"}`;
+          if (!sessionStorage.getItem(trackingKey)) {
+            sessionStorage.setItem(trackingKey, "1");
+            trackEvent("result_view", {
+              diagnosisRef: parsed.id,
+              metadata: { version: "budget-v1" }
+            });
+          }
+        } else {
+          sessionStorage.removeItem("latestDiagnosis");
+        }
       }
     } catch {
-      setDiagnosis(null);
+      nextDiagnosis = null;
     }
+
+    // sessionStorage is browser-only, so the hydrated result is resolved after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDiagnosis(nextDiagnosis);
   }, []);
 
   if (diagnosis === undefined) {
@@ -97,7 +99,7 @@ export default function ResultPage() {
         <div className="lux-card max-w-md p-6 text-center">
           <p className="text-lg font-bold">診断結果が見つかりません</p>
           <p className="mt-2 text-sm leading-6 text-white/60">もう一度入力すると、最新のシミュレーション結果を確認できます。</p>
-          <a href="/" className="gold-button mt-5">診断フォームへ戻る</a>
+          <Link href="/" className="gold-button mt-5">診断フォームへ戻る</Link>
         </div>
       </main>
     );

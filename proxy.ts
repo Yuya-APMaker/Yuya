@@ -41,7 +41,7 @@ async function secureEqual(actual: string, expected: string) {
   return difference === 0;
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const protectsAdmin =
     pathname === "/admin" ||

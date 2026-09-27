@@ -5,8 +5,10 @@ import { fromRow } from "@/lib/mappers";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import type { DiagnosisRow } from "@/lib/supabase";
 
-export default async function AdminDetailPage({ params }: { params: { id: string } }) {
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(params.id)) {
+export default async function AdminDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
     notFound();
   }
 
@@ -24,7 +26,7 @@ export default async function AdminDetailPage({ params }: { params: { id: string
     );
   }
 
-  const { data } = await supabase.from("diagnoses").select("*").eq("id", params.id).single<DiagnosisRow>();
+  const { data } = await supabase.from("diagnoses").select("*").eq("id", id).single<DiagnosisRow>();
   if (!data) notFound();
 
   return (

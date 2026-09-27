@@ -4,12 +4,12 @@
 
 ## 技術構成
 
-- Next.js 14 App Router / React 18
+- Next.js 16 App Router / React 18
 - TypeScript（strict）
 - Tailwind CSS
 - Supabase（任意。未設定時もローカル結果を表示）
 - OpenAI Responses API（任意。文章整理だけに使用）
-- Vitest
+- Vitest 5
 
 数値計算、文章生成、DBアクセス、画面表示は分離しています。住宅ローンや家計の数値は `lib/budget.ts` で決定論的に計算し、AIには計算させません。
 
@@ -100,3 +100,5 @@ npm run build
 ```
 
 unit testは通常計算、金利0%、借入0円、年収0円、極端な借入、未入力・不正値、返済期間境界、金利上昇、家計余力の正負を含みます。
+
+Next.js 16の標準Turbopackビルドは一部の制限環境でPostCSSワーカーのポート確保に失敗するため、本番ビルドは互換性を優先してwebpackを明示しています。
