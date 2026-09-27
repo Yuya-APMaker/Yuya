@@ -17,19 +17,38 @@ export async function generateDiagnosisComment(
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return buildFallbackComment(input, result);
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8_000);
+
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
+      signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`
       },
       body: JSON.stringify({
         model: "gpt-4.1-mini",
-        max_output_tokens: 360,
+        max_output_tokens: 320,
+        store: false,
         instructions:
-          "あなたは住宅購入前の家計診断を行うFPです。過度に断定したり虚偽の希少性を使わず、放置した場合の返済負担・貯蓄不足・教育費や老後資金への影響を明確に伝えてください。最後に、購入前の無料FP相談で早めに確認する必要性が自然に伝わる日本語コメントを220字以内で作成してください。",
-        input: JSON.stringify({ input, result })
+          "住宅購入前の家計シミュレーション結果を、落ち着いた日本語で250字以内に整理してください。与えられた数値はTypeScriptで計算済みの確定入力として扱い、再計算・補完・融資可否の判断をしないでください。金融商品、投資、借入先を推奨せず、保証や断定、恐怖・希少性を使った訴求もしないでください。注意点、次に確認すること、FPへ相談する場合に聞くとよい質問を簡潔に述べてください。",
+        input: JSON.stringify({
+          concernCategory: input.futureAnxiety,
+          purchaseTiming: input.purchaseTiming,
+          warnings: result.warnings,
+          nextSteps: result.nextSteps,
+          simulation: {
+            repaymentBurdenRate: result.repaymentBurdenRate,
+            monthlyHouseholdSurplus: result.monthlyHouseholdSurplus,
+            effectiveHousingCostMonthly: result.effectiveHousingCostMonthly,
+            interestScenarios: result.interestScenarios.map((scenario) => ({
+              annualRate: scenario.annualRate,
+              monthlyPayment: scenario.monthlyPayment
+            }))
+          }
+        })
       })
     });
 
@@ -40,8 +59,18 @@ export async function generateDiagnosisComment(
       data.output_text ??
       data.output?.flatMap((item) => item.content ?? []).find((content) => content.text)?.text;
 
-    return text?.trim() || buildFallbackComment(input, result);
+    const normalized = text?.replace(/\s+/g, " ").trim().slice(0, 600);
+    if (!normalized) return buildFallbackComment(input, result);
+
+    const disallowedClaims = ["必ず借りられ", "融資が通る", "審査に通る", "絶対に", "投資すべき"];
+    if (disallowedClaims.some((claim) => normalized.includes(claim))) {
+      return buildFallbackComment(input, result);
+    }
+
+    return normalized;
   } catch {
     return buildFallbackComment(input, result);
+  } finally {
+    clearTimeout(timeout);
   }
 }

@@ -12,7 +12,11 @@ export default async function AdminPage() {
   let configured = Boolean(supabase);
 
   if (supabase) {
-    const { data, error } = await supabase.from("diagnoses").select("*").order("created_at", { ascending: false });
+    const { data, error } = await supabase
+      .from("diagnoses")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(500);
     if (error) configured = false;
     rows = (data ?? []) as DiagnosisRow[];
   }
@@ -71,6 +75,9 @@ export default async function AdminPage() {
             </table>
           </div>
         </div>
+        {rows.length === 500 ? (
+          <p className="mt-3 text-xs text-white/50">画面には最新500件を表示しています。全件確認が必要な場合はCSVを利用してください。</p>
+        ) : null}
       </div>
     </main>
   );

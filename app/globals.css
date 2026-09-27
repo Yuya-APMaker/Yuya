@@ -14,6 +14,16 @@ body {
   margin: 0;
   background: #050505;
   color: #f7f0df;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
 }
 
 input,
@@ -24,7 +34,7 @@ textarea {
 
 @layer components {
   .lux-card {
-    @apply rounded-lg border border-white/10 bg-panel/90 shadow-glow;
+    @apply rounded-xl border border-white/10 bg-panel/90 shadow-glow;
   }
 
   .lux-input {
@@ -36,6 +46,6 @@ textarea {
   }
 
   .gold-button {
-    @apply inline-flex items-center justify-center rounded-md bg-gradient-to-r from-champagne via-gold to-champagne px-5 py-3 text-sm font-bold text-black shadow-lg shadow-gold/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-to-r from-champagne via-gold to-champagne px-5 py-3 text-sm font-bold text-black shadow-lg shadow-gold/20 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:cursor-not-allowed disabled:opacity-60;
   }
 }

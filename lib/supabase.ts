@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import type { BudgetSimulation } from "@/lib/types";
 
 export type DiagnosisRow = {
   id: string;
@@ -9,11 +10,17 @@ export type DiagnosisRow = {
   purchase_timing: string;
   housing_budget: number;
   planned_loan_amount: number;
+  annual_interest_rate?: number | null;
+  repayment_years?: number | null;
   monthly_rent: number;
+  monthly_living_expenses?: number | null;
   life_insurance_status: string;
+  life_insurance_cost?: number | null;
   car_insurance_status: string;
+  car_insurance_cost?: number | null;
   communication_cost: number;
   subscription_cost: number;
+  other_fixed_cost?: number | null;
   savings: number;
   future_anxiety: string;
   free_text: string;
@@ -28,10 +35,11 @@ export type DiagnosisRow = {
   warnings: string[];
   next_steps: string[];
   diagnosis_comment: string;
+  budget_simulation?: BudgetSimulation | null;
 };
 
 export function getSupabaseAdmin() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceRoleKey) return null;
 

@@ -6,6 +6,10 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 import type { DiagnosisRow } from "@/lib/supabase";
 
 export default async function AdminDetailPage({ params }: { params: { id: string } }) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(params.id)) {
+    notFound();
+  }
+
   const supabase = getSupabaseAdmin();
 
   if (!supabase) {
@@ -30,7 +34,7 @@ export default async function AdminDetailPage({ params }: { params: { id: string
           <Link href="/admin" className="text-sm text-champagne underline-offset-4 hover:underline">一覧へ戻る</Link>
         </div>
       </div>
-      <ResultView diagnosis={fromRow(data)} />
+      <ResultView diagnosis={fromRow(data)} enableTracking={false} />
     </div>
   );
 }
