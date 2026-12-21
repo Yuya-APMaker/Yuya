@@ -1,5 +1,15 @@
 # 家づくりお金診断
 
+[![CI](https://github.com/Yuya-APMaker/Yuya/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuya-APMaker/Yuya/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**デモ**: https://next-js-typescript-supabase-openai.vercel.app
+
+> **English summary** — A housing-budget simulator for people in Japan who are about to buy a home. In about 3 minutes it estimates an affordable budget range from household income, monthly mortgage payments (including +0.5% / +1.0% / +2.0% rate-rise scenarios), the real monthly cost of owning (mortgage + property tax + maintenance reserves), repayment-to-income ratio, and monthly household headroom. All figures are computed deterministically in TypeScript (`lib/budget.ts`) and covered by unit tests; the optional LLM integration only rephrases text and never calculates. Built with Next.js 16, React 18, TypeScript, Tailwind CSS, and optional Supabase / OpenAI. MIT licensed — see [LICENSE](LICENSE). Issues and PRs are welcome in Japanese or English; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- TODO: スクリーンショットを追加する場合は docs/screenshot.png を置いて下行のコメントを外す -->
+<!-- ![家づくりお金診断の画面](docs/screenshot.png) -->
+
 住宅購入前に、住宅予算・毎月の返済・購入後の家計を約3分で確認する簡易予算シミュレーションです。診断結果を主役とし、希望者だけが結果の後からFPとの無料相談へ進める構成です。
 
 ## 技術構成
@@ -102,3 +112,19 @@ npm run build
 unit testは通常計算、金利0%、借入0円、年収0円、極端な借入、未入力・不正値、返済期間境界、金利上昇、家計余力の正負を含みます。
 
 Next.js 16の標準Turbopackビルドは一部の制限環境でPostCSSワーカーのポート確保に失敗するため、本番ビルドは互換性を優先してwebpackを明示しています。
+
+## コントリビューション
+
+Issue・Pull Requestを歓迎します。手順と約束事は [CONTRIBUTING.md](CONTRIBUTING.md)、
+脆弱性の報告は [SECURITY.md](SECURITY.md) を参照してください。
+
+## 免責
+
+本ツールの試算は、明示した仮定に基づく概算です。物件ごとの実額、住宅ローンの審査結果、
+税額を保証するものではありません。実際の購入・借入の判断は、金融機関や専門家へ確認してください。
+
+## ライセンス
+
+[MIT License](LICENSE) のもとで公開しています。
+ただし「家づくりお金診断」の名称・ロゴ・コンテンツ（文章、画像、診断文の文面）は
+ライセンスの対象外です。コードを利用する場合は、名称とコンテンツを自前のものに置き換えてください。

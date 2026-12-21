@@ -1,7 +1,14 @@
 {
   "name": "home-money-diagnosis",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "住宅購入前に住宅予算・毎月の返済・購入後の家計を確認する簡易予算シミュレーション（決定論的計算＋unit test）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yuya-APMaker/Yuya.git"
+  },
+  "homepage": "https://next-js-typescript-supabase-openai.vercel.app",
   "engines": {
     "node": ">=20.9.0"
   },
